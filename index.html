@@ -286,6 +286,24 @@ section{padding-block:72px;border-top:1px solid var(--line)}
 .links a span{color:var(--muted);font-family:var(--mono);font-size:12px}
 .links a:hover{color:var(--accent)}
 footer{padding-block:40px;color:var(--muted);font-size:13px}
+footer .made{margin-top:6px;font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+
+/* how I built this site */
+.build-sec .sec-head{margin-bottom:32px}
+.build-sec .sec-head p+p{margin-top:4px}
+.pipeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.pipeline li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 12px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+.pipeline li>*{min-width:0}
+.pipeline .n{grid-row:1/3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:500 13px var(--mono);background:var(--accent-soft);color:var(--accent)}
+.pipeline li.live .n{background:var(--cta);color:var(--cta-fg)}
+.pipeline b{font-size:15px;line-height:1.3}
+.pipeline small{font-family:var(--mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.pipeline li:not(:last-child)::after{content:"→";position:absolute;right:-24px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:18px;line-height:1}
+.build-sec .tools{margin-top:24px}
+@media (max-width:760px){
+  .pipeline{grid-template-columns:1fr;gap:30px;max-width:420px}
+  .pipeline li:not(:last-child)::after{content:"↓";right:auto;left:31px;top:auto;bottom:-25px;transform:none}
+}
 
 @media (max-width:860px){
   .hero,.case,.contact{grid-template-columns:1fr;gap:36px}
@@ -332,6 +350,8 @@ footer{padding-block:40px;color:var(--muted);font-size:13px}
         <span class="chip">Design systems</span>
         <span class="chip">AI‑assisted prototyping</span>
         <span class="chip">Vibe coding</span>
+        <span class="chip">Version control (GitHub)</span>
+        <span class="chip">Continuous deployment (Netlify)</span>
       </div>
       <div class="cta">
         <a class="btn primary" href="#work">See Case Studies</a>
@@ -515,7 +535,25 @@ footer{padding-block:40px;color:var(--muted);font-size:13px}
     </div>
   </section>
 
-  <footer>© 2026 Bijnesh Kumar Singh · Hyderabad, India</footer>
+  <section id="build" class="build-sec">
+    <div class="sec-head">
+      <p class="label">Behind this portfolio</p>
+      <h2>How I built this site</h2>
+      <p>I designed and built this portfolio end to end using Claude as my AI build partner. I started by deploying it manually to Netlify, then moved the code to GitHub and set up continuous deployment, so every update now goes live automatically.</p>
+      <p>I'm not a developer, but this project taught me how modern products are built and shipped: version control, deployment pipelines, and working with AI tools. That helps me collaborate better with engineers and design things that are realistic to build.</p>
+    </div>
+    <ol class="pipeline" aria-label="How an update goes live">
+      <li><span class="n" aria-hidden="true">1</span><b>Design &amp; Prompt</b><small>Claude</small></li>
+      <li><span class="n" aria-hidden="true">2</span><b>Code saved</b><small>GitHub</small></li>
+      <li><span class="n" aria-hidden="true">3</span><b>Auto deploy</b><small>Netlify</small></li>
+      <li class="live"><span class="n" aria-hidden="true">4</span><b>Live site</b><small>Live in ~1 min</small></li>
+    </ol>
+    <div class="tools">
+      <span class="chip">Claude</span><span class="chip">GitHub</span><span class="chip">Netlify</span>
+    </div>
+  </section>
+
+  <footer>© 2026 Bijnesh Kumar Singh · Hyderabad, India<p class="made">Designed by Bijnesh · Built with Claude · Deployed via GitHub + Netlify</p></footer>
 </div>
 
 <script>
