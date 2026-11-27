@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ClaimEase Case Study · Bijnesh Kumar Singh</title>
+<meta name="description" content="ClaimEase: a mobile app that helps Indian families file a health insurance reimbursement claim right the first time, with an AI document check they can see and correct.">
+<meta property="og:title" content="ClaimEase · Product design case study">
+<meta property="og:description" content="An AI document check families can see into and correct. End-to-end product design by Bijnesh Kumar Singh.">
+<meta property="og:image" content="cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+<style>
+:root{--ink:#0B1B2B;--teal:#0E7C66;--mint:#7EF0C4;--canvas:#F4F6FA;--surface:#fff;--muted:#5B6678;--line:#DDE3EC;--info:#EEF4FF;--crit:#C8323A;--warn:#B7791F;
+  --h:"Plus Jakarta Sans","Inter",system-ui,sans-serif;--b:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.65 var(--b);-webkit-font-smoothing:antialiased;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-block:22px 14px;border-bottom:1px solid var(--line)}
+header.top p{margin:0;font-size:13px;color:var(--muted)}
+header.top p b{color:var(--ink)}
+header.top a{font-weight:600;font-size:14px;text-decoration:none}
+header.top a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:var(--h);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hero{padding-block:56px 32px;display:grid;gap:22px}
+.eyebrow{font:600 12px var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.04;font-weight:800;max-width:17ch}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.lede{font-size:clamp(17px,1.6vw,19px);color:#2B3A4E;max-width:62ch;margin:0}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#7A4D00;background:#FFF3D6;border:1px solid #F3D9A0;border-radius:99px;padding:5px 12px;justify-self:start}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--b);padding:13px 20px;border-radius:12px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn:hover{filter:brightness(.96)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:12px}
+.facts div{background:var(--surface);padding:16px 18px}
+.facts dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.facts dd{margin:4px 0 0;font-size:15px;line-height:1.45}
+.cover{border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(11,27,43,.6)}
+section{padding-block:72px 8px}
+.sh{display:grid;gap:10px;margin-bottom:28px;max-width:760px}
+.sh .n{font:600 13px var(--b);color:var(--teal);letter-spacing:.08em}
+.sh h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;font-weight:700}
+.sh p{margin:0;color:#2B3A4E;font-size:17px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{margin:0;color:#3A485C;font-size:15px}
+.card .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.stat b{display:block;font:800 clamp(30px,3.4vw,42px)/1 var(--h);color:var(--ink);letter-spacing:-.03em;margin-bottom:10px}
+.stat b.red{color:var(--crit)}
+.src{margin-top:14px;font-size:13px;color:var(--muted)}
+ul.clean{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+ul.clean li{position:relative;padding-left:22px;color:#2B3A4E}
+ul.clean li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+.table th,.table td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+.table th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:#F8FAFC;font-weight:600}
+.table tr:last-child td{border-bottom:0}
+.table td:first-child{font-weight:600}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gap{margin-top:16px;background:var(--ink);color:#E7EEF7;border-radius:16px;padding:22px 24px}
+.gap b{color:var(--mint)}
+.callout{border-left:3px solid var(--teal);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;color:#2B3A4E;margin-top:16px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+.flow i{font-style:normal;color:var(--muted)}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.phones figure{margin:0}
+.phones img{border-radius:24px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(11,27,43,.45);background:#fff}
+.phones figcaption{margin-top:10px;font-size:14px;line-height:1.45;color:#3A485C}
+.phones figcaption b{display:block;color:var(--ink);font-size:14.5px}
+.group{font:700 15px var(--h);margin:36px 0 14px;display:flex;gap:10px;align-items:center}
+.group::after{content:"";flex:1;height:1px;background:var(--line)}
+.change{display:grid;grid-template-columns:28px 1fr 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.change:last-child{border-bottom:0}
+.change .i{font:700 14px var(--h);color:var(--teal)}
+.change s{color:var(--muted)}
+.ai{border-top:3px solid var(--teal)}
+.ai .q{margin-top:10px;font-size:14px;background:var(--info);border-radius:10px;padding:8px 12px;color:#1D3A6B}
+.ds b{display:block;font:800 34px/1 var(--h);color:var(--teal);margin-bottom:6px}
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.sw{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px;font-size:13px}
+.sw i{width:28px;height:28px;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
+.sw b{display:block;font-size:13px}
+.note{font-size:14px;color:var(--muted)}
+.try{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px}
+.try img{border-radius:14px;border:1px solid var(--line)}
+.try h2{font-size:clamp(26px,3vw,36px);font-weight:700;margin-bottom:10px}
+.try ol{margin:12px 0 20px;padding-left:20px;color:#2B3A4E}
+footer{padding-block:64px 40px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:900px){.grid3,.grid4,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.try{grid-template-columns:1fr}}
+@media (max-width:600px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.change{grid-template-columns:24px 1fr}.change span:last-child{grid-column:2}section{padding-block:56px 4px}}
+</style></head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p><b>ClaimEase</b> · Product design case study · Bijnesh Kumar Singh</p>
+    <a href="../index.html">← Portfolio</a>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">AI product design · Mobile · Health insurance</p>
+    <h1>Helping families file a health claim <em>right the first time</em></h1>
+    <p class="lede">ClaimEase is a mobile app for Indian families who paid a hospital bill themselves and now need the insurer to reimburse it. An AI document check finds missing or unclear papers before the insurer does, and every update is explained in plain words. I designed it end to end, from problem framing to a design system and a working, deployed prototype.</p>
+    <span class="tag">Self‑initiated concept · all names and data are fictional</span>
+    <div class="cta">
+      <a class="btn primary" href="https://claimease-demo.bijneshman.workers.dev" target="_blank" rel="noopener">Try the live demo ↗</a>
+      <a class="btn" href="https://www.figma.com/proto/u7mRl43tPDWXc9V9dxMxQf/ClaimEase-%E2%80%93-Case-Study?node-id=90-302&amp;starting-point-node-id=90%3A302&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;show-proto-sidebar=1&amp;page-id=0%3A1" target="_blank" rel="noopener">Open Figma prototype ↗</a>
+    </div>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Product designer, end to end: framing, research, UX, UI, design system, prototype</dd></div>
+      <div><dt>Platform</dt><dd>Android first (412 × 915), with an iOS adaptation</dd></div>
+      <div><dt>Timeline</dt><dd>2 weeks, November 2026</dd></div>
+      <div><dt>Tools</dt><dd>Figma, FigJam, Google Stitch, Claude</dd></div>
+    </dl>
+  </div>
+
+  <div class="cover"><img src="cover.jpg" width="1600" height="1000" alt="Five ClaimEase screens: Home, Document check, Claim tracker, insurer query explained, and payout breakdown"></div>
+
+  <section aria-labelledby="h-problem">
+    <div class="sh">
+      <p class="n">01 · THE PROBLEM</p>
+      <h2 id="h-problem">People find out what was missing only after the insurer asks</h2>
+      <p>Most families file a reimbursement claim once every few years, under stress, without knowing the rules. They send what the hospital gave them, wait in silence, then get a query letter written in insurance language. Claims get delayed, cut, or abandoned.</p>
+    </div>
+    <div class="grid4">
+      <div class="card stat"><b>71%</b><p>of health claim value was paid in FY 2023‑24, though 82% of claims were settled by count.</p></div>
+      <div class="card stat"><b class="red">25%</b><p>of claimants in a LocalCircles survey said their claim was fully approved.</p></div>
+      <div class="card stat"><b>43%</b><p>of policyholders who claimed in the last 3 years struggled to get it processed.</p></div>
+      <div class="card stat"><b class="red">+41%</b><p>rise in insurance complaints in FY25, about 69% of them about claims.</p></div>
+    </div>
+    <p class="src">Sources: IRDAI annual data (via Medical Dialogues), LocalCircles surveys (via Business Today, 2024 and 2025), Outlook Money. Desk research, November 2026.</p>
+    <div class="grid2" style="margin-top:28px">
+      <div class="card"><p class="k">What goes wrong</p><ul class="clean">
+        <li>The document list depends on the policy, and nobody explains it upfront</li>
+        <li>Blurry totals and missing pages cause queries days later</li>
+        <li>Status is a black box, so people keep calling HR or the insurer</li>
+        <li>Query letters and deductions are written for insurers, not people</li></ul></div>
+      <div class="card"><p class="k">Who it's for</p><p>The family member, usually 28 to 45, who files for a parent or spouse. Comfortable with UPI, WhatsApp and banking apps, but not an insurance expert.</p>
+        <p class="k" style="margin-top:18px">Constraints I set</p><p>Mobile first, Android first for India, simple English, no real insurer or regulator branding, and the AI must never look like it decides the claim.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-goals">
+    <div class="sh">
+      <p class="n">02 · GOALS AND SCOPE</p>
+      <h2 id="h-goals">File a complete claim in under 10 minutes, and always know what happens next</h2>
+      <p>As a self‑initiated project I owned the brief: I defined the success measures, what v1 includes, and what is deliberately out.</p>
+    </div>
+    <div class="tw"><table class="table">
+      <thead><tr><th>Goal</th><th>How I'll measure it in testing</th></tr></thead>
+      <tbody>
+        <tr><td>Send the right documents first time</td><td>4 of 5 users catch every missing document before submitting</td></tr>
+        <tr><td>File quickly</td><td>Time to submit under 10 minutes</td></tr>
+        <tr><td>Know where the claim stands</td><td>5 of 5 users can name the current stage</td></tr>
+        <tr><td>Understand insurer queries</td><td>4 of 5 users can explain what the query asks for</td></tr>
+        <tr><td>Trust the AI check</td><td>Average trust score of 4 or more out of 5</td></tr>
+      </tbody></table></div>
+    <div class="grid3" style="margin-top:16px">
+      <div class="card"><p class="k">In v1</p><p>OTP login, policy linking, a checklist built for the claim, scanning, the AI document check, review and submit, a dated tracker, queries in plain words, payout breakdown, family sharing, help and chat, and every edge case.</p></div>
+      <div class="card"><p class="k">Later</p><p>Cashless pre‑authorisation, Hindi and regional languages, a claims reviewer dashboard, and a real document‑reading model.</p></div>
+      <div class="card"><p class="k">Out</p><p>Buying or comparing insurance, and any AI that approves or rejects claims.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-research">
+    <div class="sh">
+      <p class="n">03 · RESEARCH</p>
+      <h2 id="h-research">AI document checks exist, but not for families</h2>
+      <p>I audited how today's apps handle documents and status, using their public listings and help pages.</p>
+    </div>
+    <div class="tw"><table class="table">
+      <thead><tr><th>Product</th><th>Documents</th><th>Status</th><th>Gap for families</th></tr></thead>
+      <tbody>
+        <tr><td>Star Health app</td><td>Upload in app or WhatsApp; the team verifies after upload</td><td>In app</td><td>Problems surface after submission</td></tr>
+        <tr><td>IL TakeCare (ICICI Lombard)</td><td>Upload files; an AI co‑pilot helps internal adjudicators</td><td>Real time, app and WhatsApp</td><td>The AI helps the insurer, not the family</td></tr>
+        <tr><td>MAven (Medi Assist)</td><td>Upload all documents with a self‑declaration</td><td>App, WhatsApp, SMS</td><td>No check before submitting</td></tr>
+        <tr><td>ClaimSetu (Policybazaar for Business)</td><td>AI flags missing or mismatched documents</td><td>WhatsApp and email alerts</td><td>Employer group policies only</td></tr>
+      </tbody></table></div>
+    <div class="gap"><b>The opportunity:</b> I found no retail, family‑facing app that shows people what the AI read, lets them correct it, and explains insurer queries in plain words. That is where ClaimEase focuses.</div>
+    <div class="grid3" style="margin-top:16px">
+      <div class="card"><p class="k">Hypothesis 1</p><h3>Rules arrive too late</h3><p>People learn the document rules only when a query arrives, days after submitting.</p></div>
+      <div class="card"><p class="k">Hypothesis 2</p><h3>Silence feels worse than delay</h3><p>Not knowing if the claim was even received drives the calls to HR and the insurer.</p></div>
+      <div class="card"><p class="k">Hypothesis 3</p><h3>Trust needs visibility</h3><p>People will trust an AI check if they can see what it read and edit it.</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Next: 5 interviews with people who filed a claim in the last two years, to confirm or kill these hypotheses.</p>
+  </section>
+
+  <section aria-labelledby="h-decisions">
+    <div class="sh">
+      <p class="n">04 · KEY DECISIONS</p>
+      <h2 id="h-decisions">Problems first, and nothing goes to the insurer until it's fixed</h2>
+      <p>I mapped the happy path and the unhappy paths together, then explored three layouts for the riskiest screen: the AI document check.</p>
+    </div>
+    <div class="flow" aria-label="Main flow"><span>Login</span><i>→</i><span>Link policy</span><i>→</i><span>Start claim</span><i>→</i><span>Checklist</span><i>→</i><span>Scan</span><i>→</i><span>AI check</span><i>→</i><span>Submit</span><i>→</i><span>Tracker</span><i>→</i><span>Decision</span><i>→</i><span>Payout</span></div>
+    <div class="grid3" style="margin-top:20px">
+      <div class="card"><p class="k">Option A · rejected</p><h3>One long list</h3><p>A status on every row. The one item that needs attention is easy to miss among six.</p></div>
+      <div class="card" style="border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)"><p class="k">Option B · chosen</p><h3>Grouped by status</h3><p>Summary tiles, then Please check, Missing and Looks good. Problems first, good news last.</p></div>
+      <div class="card"><p class="k">Option C · rejected</p><h3>One card at a time</h3><p>Swipe to confirm each document. Slow for six or more, and it hides the overall picture.</p></div>
+    </div>
+    <div class="callout"><b>Blocking “Continue” until every unclear or missing document is fixed</b> adds a step now, but removes weeks of back‑and‑forth with the insurer later.</div>
+
+    <h3 style="font-size:22px;margin:44px 0 6px">Reviewing the AI's visual draft</h3>
+    <p class="note" style="margin:0 0 10px;font-size:15px">I used Google Stitch to explore visual directions fast, then treated its output as a first draft. Five things I changed:</p>
+    <div class="card" style="padding-block:6px">
+      <div class="change"><span class="i">1</span><span><s>“98% High” confidence score</s></span><span>Looks good / Please check / Missing, because people don't read percentages</span></div>
+      <div class="change"><span class="i">2</span><span><s>Real insurer and bank names, “IRDAI compliant”</s></span><span>Fictional brands, because they aren't mine to use and the claim was false</span></div>
+      <div class="change"><span class="i">3</span><span><s>“Fast 48h payout” promise</s></span><span>Removed, because the product can't guarantee it</span></div>
+      <div class="change"><span class="i">4</span><span><s>Busy home: 6 sections, 5 actions</s></span><span>One main action, Start a claim, because stressed users need focus</span></div>
+      <div class="change"><span class="i">5</span><span><s>No word on who decides</s></span><span>“A claims reviewer makes the final decision” under every AI result</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ai">
+    <div class="sh">
+      <p class="n">05 · AI DESIGN PRINCIPLES</p>
+      <h2 id="h-ai">People only trust an AI check they can see into and correct</h2>
+    </div>
+    <div class="grid4">
+      <div class="card ai"><h3>Show what it read</h3><p>The value and a thumbnail of the source, on every result.</p><p class="q">“We read ₹4,850. Is that right?”</p></div>
+      <div class="card ai"><h3>Confidence in words</h3><p>Looks good, Please check or Missing. Never a percentage.</p><p class="q">4 looks good · 1 please check · 1 missing</p></div>
+      <div class="card ai"><h3>Everything editable</h3><p>Any value the AI read can be corrected in one tap.</p><p class="q">Edit on every row, then “Confirmed by you”</p></div>
+      <div class="card ai"><h3>The AI never decides</h3><p>A person at the insurer makes the decision, and the app says so every time.</p><p class="q">“A claims reviewer makes the final decision.”</p></div>
+    </div>
+    <p class="note" style="margin-top:14px">Every AI surface carries a sparkle icon and the mint accent, so people can always tell AI help from a human claims expert.</p>
+  </section>
+
+  <section aria-labelledby="h-screens">
+    <div class="sh">
+      <p class="n">06 · FINAL SCREENS</p>
+      <h2 id="h-screens">42 Android screens and 4 iOS adaptations, including every unhappy path</h2>
+      <p>Wrong OTP, offline, camera permission denied, unreadable scan, interrupted upload, missing document, insurer query and claim not approved are all designed, not left for later.</p>
+    </div>
+
+    <p class="group">Get started</p>
+    <div class="phones">
+      <figure><img src="s02-login.jpg" width="540" height="1169" alt="Login with mobile number" loading="lazy"><figcaption><b>Log in with OTP</b>One field, one action, and reassurance that data stays private.</figcaption></figure>
+      <figure><img src="s03-home.jpg" width="540" height="1169" alt="Home with policy card and Start a claim" loading="lazy"><figcaption><b>One main action</b>Home leads with “Start a claim”; the policy card shows cover left.</figcaption></figure>
+      <figure><img src="s04-checklist.jpg" width="540" height="1169" alt="Checklist of 6 documents for this claim" loading="lazy"><figcaption><b>A checklist for this claim</b>Six documents, based on the policy and the stay, before the insurer asks.</figcaption></figure>
+      <figure><img src="s01-splash.jpg" width="540" height="1169" alt="ClaimEase splash screen" loading="lazy"><figcaption><b>Calm by design</b>Navy, teal and mint signal health and trust without alarm.</figcaption></figure>
+    </div>
+
+    <p class="group">The AI document check</p>
+    <div class="phones">
+      <figure><img src="s05-ai-check.jpg" width="540" height="1169" alt="Document check: 4 look good, 1 please check, 1 missing" loading="lazy"><figcaption><b>Problems first</b>The unclear bill and the missing cheque sit at the top; “Continue” waits.</figcaption></figure>
+      <figure><img src="s06-edit.jpg" width="540" height="1169" alt="Edit sheet to correct pharmacy bill values" loading="lazy"><figcaption><b>Correct the AI</b>Every value it read can be edited, then it's marked “Confirmed by you”.</figcaption></figure>
+      <figure><img src="s07-all-good.jpg" width="540" height="1169" alt="All 6 documents look good" loading="lazy"><figcaption><b>Ready to submit</b>All six documents checked, with what was read shown on each row.</figcaption></figure>
+      <figure><img src="s08-review.jpg" width="540" height="1169" alt="Review and submit summary" loading="lazy"><figcaption><b>Review and submit</b>Exactly what the insurer will receive, and a clear confirmation.</figcaption></figure>
+    </div>
+
+    <p class="group">Track, fix and get paid</p>
+    <div class="phones">
+      <figure><img src="s09-tracker.jpg" width="540" height="1169" alt="Claim tracker with dated steps" loading="lazy"><figcaption><b>A dated tracker</b>Like a delivery tracker: every step has a date, and “nothing needed from you” is said out loud.</figcaption></figure>
+      <figure><img src="s10-query.jpg" width="540" height="1169" alt="Insurer query explained with one action" loading="lazy"><figcaption><b>A query, explained</b>What happened, one button to fix it, and the original letter one tap away.</figcaption></figure>
+      <figure><img src="s11-payout.jpg" width="540" height="1169" alt="Payout breakdown claimed versus approved" loading="lazy"><figcaption><b>Every rupee explained</b>Claimed against approved, item by item, with the policy rule in one sentence.</figcaption></figure>
+      <figure><img src="s12-credited.jpg" width="540" height="1169" alt="Money credited confirmation" loading="lazy"><figcaption><b>Money credited</b>The amount, the account and a bank reference to copy.</figcaption></figure>
+    </div>
+
+    <p class="group">When things don't go to plan</p>
+    <div class="phones">
+      <figure><img src="s13-not-approved.jpg" width="540" height="1169" alt="Claim not approved with plain reason and options" loading="lazy"><figcaption><b>Not approved, but not a dead end</b>The reason in plain words, the policy rule, and what you can do next.</figcaption></figure>
+      <figure><img src="s14-chat.jpg" width="540" height="1169" alt="Support chat with a claims expert" loading="lazy"><figcaption><b>A human to talk to</b>Support chat with a claims expert who already sees the claim.</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-ds">
+    <div class="sh">
+      <p class="n">07 · DESIGN SYSTEM</p>
+      <h2 id="h-ds">Built as a system, then every screen rebuilt from it</h2>
+      <p>Three tiers of variables: primitives, semantic tokens with Light and Dark modes, and components bound only to semantic tokens. Each token carries code names for Web, Android and iOS.</p>
+    </div>
+    <div class="grid4">
+      <div class="card ds"><b>8</b><p>variable collections, including Layout modes for Android and iOS</p></div>
+      <div class="card ds"><b>29</b><p>component sets with 129 variants, all Auto Layout</p></div>
+      <div class="card ds"><b>12</b><p>text styles: Plus Jakarta Sans for headings, Inter for body</p></div>
+      <div class="card ds"><b>44 px</b><p>minimum touch target; body text at least 4.5 : 1 contrast</p></div>
+    </div>
+    <div class="swatches" aria-label="Core colours">
+      <span class="sw"><i style="background:#0B1B2B"></i><span><b>Ink</b>#0B1B2B</span></span>
+      <span class="sw"><i style="background:#0E7C66"></i><span><b>Primary</b>#0E7C66</span></span>
+      <span class="sw"><i style="background:#7EF0C4"></i><span><b>Accent · AI</b>#7EF0C4</span></span>
+      <span class="sw"><i style="background:#EEF4FF"></i><span><b>Info</b>#EEF4FF</span></span>
+      <span class="sw"><i style="background:#F4F6FA"></i><span><b>Canvas</b>#F4F6FA</span></span>
+      <span class="sw"><i style="background:#C8323A"></i><span><b>Critical</b>#C8323A</span></span>
+    </div>
+    <div class="callout">Building the Dark mode preview showed light text on mint was unreadable, so I added a <b>brand/on‑accent</b> token. Aligning screens with the system also replaced an old button style on all 113 buttons.</div>
+  </section>
+
+  <section aria-labelledby="h-test">
+    <div class="sh">
+      <p class="n">08 · TESTING AND NEXT STEPS</p>
+      <h2 id="h-test">What I'll test, and what I'd build next</h2>
+      <p>The next step is a moderated test with 5 people who filed a health claim in the last two years: “Your father was in hospital. File the claim with these bills, then find out where it stands.” Think‑aloud, on a phone, about 15 minutes each, measured against the goals above.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><p class="k">What I learned</p><ul class="clean">
+        <li>AI speeds up exploration, but every output still needs a designer's review</li>
+        <li>Showing what the AI read matters more than how clever it is</li>
+        <li>Plain words beat percentages for confidence</li>
+        <li>A design system pays off at once: it exposed an old button style and a dark‑mode contrast bug</li></ul></div>
+      <div class="card"><p class="k">Next</p><ul class="clean">
+        <li>Run the 5 interviews and the usability test, then iterate</li>
+        <li>Connect a real vision model for reading documents</li>
+        <li>Design the claims reviewer web dashboard</li>
+        <li>Add cashless pre‑authorisation and Hindi support</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-try">
+    <div class="try">
+      <a href="https://claimease-demo.bijneshman.workers.dev" target="_blank" rel="noopener"><img src="demo-desktop.jpg" width="1366" height="900" alt="The ClaimEase live demo in a browser, showing the login screen in a phone frame" loading="lazy"></a>
+      <div>
+        <p class="eyebrow">Try it yourself</p>
+        <h2 id="h-try">A working prototype, not just a Figma file</h2>
+        <p style="margin:0;color:#2B3A4E">I built a deployed web version with an AI coding assistant. It runs the whole story with sample data, and works best on a phone.</p>
+        <ol><li>Log in with any 10 digits and any 6‑digit code</li><li>Start a claim and tap “Use sample”</li><li>Fix the 2 flagged items and submit</li><li>Watch the updates arrive, then fix the insurer's query</li></ol>
+        <div class="cta">
+          <a class="btn primary" href="https://claimease-demo.bijneshman.workers.dev" target="_blank" rel="noopener">Open live demo ↗</a>
+          <a class="btn" href="https://www.figma.com/proto/u7mRl43tPDWXc9V9dxMxQf/ClaimEase-%E2%80%93-Case-Study?node-id=90-302&amp;starting-point-node-id=90%3A302&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;show-proto-sidebar=1&amp;page-id=0%3A1" target="_blank" rel="noopener">Figma prototype ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Bijnesh Kumar Singh · <a href="mailto:bijneshman@gmail.com">bijneshman@gmail.com</a> · <a href="../index.html">Back to portfolio</a></footer>
+</div>
+</body></html>

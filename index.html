@@ -158,6 +158,9 @@ html{scroll-padding-top:84px}
 .tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
 @media (prefers-reduced-motion:no-preference){.track{animation:marquee var(--dur,60s) linear infinite}.gallery:hover .track{animation-play-state:paused}}
 @keyframes marquee{to{transform:translateX(-50%)}}
+.tile.ph{width:clamp(140px,14vw,190px);aspect-ratio:540/1169;border-radius:22px}
+.tile-tag.ce{background:#0B1B2B;color:#7EF0C4}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px}
 @media (prefers-reduced-motion:reduce){.gallery{overflow-x:auto}.track .dup{display:none}}
 @media (max-width:560px){.proj .highlights{flex-direction:column;gap:4px}.proj .highlights span+span::before{content:none}}
 
@@ -368,14 +371,54 @@ footer .made{margin-top:6px;font-family:var(--mono);font-size:12px;letter-spacin
   <section id="work">
     <div class="sec-head work-head">
       <p class="label">Selected work</p>
-      <h2>Zylo5: an AI marketing platform for small businesses</h2>
-      <p>At BuzzBoard I worked on Zylo5 and Ignite. Zylo5 is an agentic AI platform that runs social posts, ads, email, SEO and reviews for local businesses. Two parts of my Zylo5 work are below.</p>
+      <h2>AI products where people stay in control</h2>
+      <p>ClaimEase is my latest end‑to‑end project, from research to a deployed prototype. At BuzzBoard I worked on Zylo5 and Ignite; Zylo5 is an agentic AI platform that runs social posts, ads, email, SEO and reviews for local businesses.</p>
     </div>
 
     <article class="proj">
       <div class="proj-head">
         <div class="proj-l">
-          <div class="proj-meta"><span class="num">01</span><span class="name">Zylo5 App</span><span class="what">Product UI/UX</span></div>
+          <div class="proj-meta"><span class="num">01</span><span class="name">ClaimEase</span><span class="what">End‑to‑end product design · Concept</span></div>
+          <h3>An AI document check families can <em>see into</em> and correct</h3>
+        </div>
+        <div class="proj-r">
+          <p class="summary">A mobile app that helps Indian families file a health insurance reimbursement claim right the first time. The AI flags missing or unclear documents before the insurer does, and every update is explained in plain words.</p>
+          <p class="highlights"><span>Research to deployed prototype in 2 weeks</span><span>42 screens and a 129‑variant design system</span><span>The AI never decides; people stay in control</span></p>
+          <div class="cta-row"><a class="btn primary arrow-btn" href="claimease/index.html">View Case Study <span>→</span></a><a class="btn" href="https://claimease-demo.bijneshman.workers.dev" target="_blank" rel="noopener">Live demo ↗</a></div>
+        </div>
+      </div>
+      <div class="gallery" style="--dur:55s" aria-label="ClaimEase app screens">
+        <div class="track ph-track">
+          <a class="tile tile-link ph" href="https://claimease-demo.bijneshman.workers.dev" target="_blank" rel="noopener"><img src="claimease/s02-login.jpg" alt="ClaimEase live demo: login screen" loading="lazy"><span class="tile-tag ce">Live demo ↗</span></a>
+          <figure class="tile ph"><img src="claimease/s03-home.jpg" alt="Home with one main action: Start a claim" loading="lazy"></figure>
+          <figure class="tile ph"><img src="claimease/s04-checklist.jpg" alt="Checklist of documents for this claim" loading="lazy"></figure>
+          <figure class="tile ph"><img src="claimease/s05-ai-check.jpg" alt="AI document check: problems first" loading="lazy"></figure>
+          <figure class="tile ph"><img src="claimease/s08-review.jpg" alt="Review and submit" loading="lazy"></figure>
+          <figure class="tile ph"><img src="claimease/s07-all-good.jpg" alt="All 6 documents look good" loading="lazy"></figure>
+          <figure class="tile ph"><img src="claimease/s09-tracker.jpg" alt="Claim tracker with a date on every step" loading="lazy"></figure>
+          <figure class="tile ph"><img src="claimease/s10-query.jpg" alt="Insurer query explained with one action" loading="lazy"></figure>
+          <figure class="tile ph"><img src="claimease/s11-payout.jpg" alt="Payout breakdown, item by item" loading="lazy"></figure>
+          <figure class="tile ph"><img src="claimease/s13-not-approved.jpg" alt="Claim not approved, with next steps" loading="lazy"></figure>
+          <figure class="tile ph"><img src="claimease/s14-chat.jpg" alt="Support chat with a claims expert" loading="lazy"></figure>
+          <a class="tile tile-link ph dup" href="https://claimease-demo.bijneshman.workers.dev" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><img src="claimease/s02-login.jpg" alt="" loading="lazy"><span class="tile-tag ce">Live demo ↗</span></a>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s03-home.jpg" alt="" loading="lazy"></figure>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s04-checklist.jpg" alt="" loading="lazy"></figure>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s05-ai-check.jpg" alt="" loading="lazy"></figure>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s08-review.jpg" alt="" loading="lazy"></figure>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s07-all-good.jpg" alt="" loading="lazy"></figure>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s09-tracker.jpg" alt="" loading="lazy"></figure>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s10-query.jpg" alt="" loading="lazy"></figure>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s11-payout.jpg" alt="" loading="lazy"></figure>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s13-not-approved.jpg" alt="" loading="lazy"></figure>
+          <figure class="tile ph dup" aria-hidden="true"><img src="claimease/s14-chat.jpg" alt="" loading="lazy"></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div class="proj-head">
+        <div class="proj-l">
+          <div class="proj-meta"><span class="num">02</span><span class="name">Zylo5 App</span><span class="what">Product UI/UX</span></div>
           <h3>Keeping owners in control of an AI that <em>acts</em> for them</h3>
         </div>
         <div class="proj-r">
@@ -413,7 +456,7 @@ footer .made{margin-top:6px;font-family:var(--mono);font-size:12px;letter-spacin
     <article class="proj">
       <div class="proj-head">
         <div class="proj-l">
-          <div class="proj-meta"><span class="num">02</span><span class="name">Zylo5 Website</span><span class="what">UI/UX design</span></div>
+          <div class="proj-meta"><span class="num">03</span><span class="name">Zylo5 Website</span><span class="what">UI/UX design</span></div>
           <h3>Making a multi‑channel AI product <em>clear</em> in seconds</h3>
         </div>
         <div class="proj-r">
@@ -548,6 +591,7 @@ footer .made{margin-top:6px;font-family:var(--mono);font-size:12px;letter-spacin
         <a href="https://www.linkedin.com/in/bijnesh/" target="_blank" rel="noopener">LinkedIn <span>/in/bijnesh ↗</span></a>
         <a href="https://www.behance.net/bijnesh" target="_blank" rel="noopener">Behance <span>/bijnesh ↗</span></a>
         <a href="https://bijnesh.netlify.app/" target="_blank" rel="noopener">Portfolio <span>bijnesh.netlify.app ↗</span></a>
+        <a href="https://claimease-demo.bijneshman.workers.dev" target="_blank" rel="noopener">ClaimEase demo <span>live prototype ↗</span></a>
         <a href="https://www.zylo5.com" target="_blank" rel="noopener">Zylo5 <span>zylo5.com ↗</span></a>
       </div>
     </div>
