@@ -94,6 +94,17 @@ ul.clean li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;he
 .try h2{font-size:clamp(26px,3vw,36px);font-weight:700;margin-bottom:10px}
 .try ol{margin:12px 0 20px;padding-left:20px;color:#2B3A4E}
 footer{padding-block:64px 40px;text-align:center;color:var(--muted);font-size:14px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px 40px;align-items:center}
+.hero-text{display:grid;gap:22px}
+.hero-visual{position:relative;margin:0;justify-self:center;width:100%;max-width:500px}
+.hero-visual::before{content:"";position:absolute;inset:12% 4% 6% 4%;border-radius:50%;background:radial-gradient(circle,rgba(126,240,196,.55),rgba(126,240,196,0) 68%);filter:blur(10px)}
+.hero-visual img{position:relative;width:100%}
+.float{position:absolute;display:inline-flex;align-items:center;gap:8px;font:600 13px var(--b);padding:9px 14px;border-radius:99px;box-shadow:0 12px 30px -12px rgba(11,27,43,.45);white-space:nowrap}
+.float.f1{left:-4%;top:12%;background:var(--ink);color:#fff}
+.float.f1 i{font-style:normal;color:var(--mint)}
+.float.f2{right:-2%;bottom:20%;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.float .dot{width:8px;height:8px;border-radius:50%;background:var(--crit)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{max-width:360px}.float.f1{left:0}.float.f2{right:0}}
 @media (max-width:900px){.grid3,.grid4,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.try{grid-template-columns:1fr}}
 @media (max-width:600px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.change{grid-template-columns:24px 1fr}.change span:last-child{grid-column:2}section{padding-block:56px 4px}}
 </style></head>
@@ -105,6 +116,8 @@ footer{padding-block:64px 40px;text-align:center;color:var(--muted);font-size:14
   </header>
 
   <div class="hero">
+   <div class="hero-grid">
+    <div class="hero-text">
     <p class="eyebrow">AI product design · Mobile · Health insurance</p>
     <h1>Helping families file a health claim <em>right the first time</em></h1>
     <p class="lede">ClaimEase is a mobile app for Indian families who paid a hospital bill themselves and now need the insurer to reimburse it. An AI document check finds missing or unclear papers before the insurer does, and every update is explained in plain words. I designed it end to end, from problem framing to a design system and a working, deployed prototype.</p>
@@ -113,15 +126,20 @@ footer{padding-block:64px 40px;text-align:center;color:var(--muted);font-size:14
       <a class="btn primary" href="https://claimease-demo.bijneshman.workers.dev" target="_blank" rel="noopener">Try the live demo ↗</a>
       <a class="btn" href="https://www.figma.com/proto/u7mRl43tPDWXc9V9dxMxQf/ClaimEase-%E2%80%93-Case-Study?node-id=90-302&amp;starting-point-node-id=90%3A302&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;show-proto-sidebar=1&amp;page-id=0%3A1" target="_blank" rel="noopener">Open Figma prototype ↗</a>
     </div>
+    </div>
+    <figure class="hero-visual">
+      <img src="hero.webp" width="1180" height="1300" alt="ClaimEase on two phones: the AI document check in front, the claim tracker behind" fetchpriority="high">
+      <span class="float f1"><i>✦</i> AI checked 6 documents</span>
+      <span class="float f2"><i class="dot"></i> 2 to fix before you submit</span>
+    </figure>
+   </div>
     <dl class="facts">
-      <div><dt>My role</dt><dd>Product designer, end to end: framing, research, UX, UI, design system, prototype</dd></div>
+      <div><dt>My role</dt><dd>Product designer, end to end: framing, research, UX, UI, design system, and taking it live</dd></div>
       <div><dt>Platform</dt><dd>Android first (412 × 915), with an iOS adaptation</dd></div>
       <div><dt>Timeline</dt><dd>2 weeks, November 2026</dd></div>
-      <div><dt>Tools</dt><dd>Figma, FigJam, Google Stitch, Claude</dd></div>
+      <div><dt>Tools</dt><dd>Figma, FigJam, Google Stitch, Claude, GitHub, Cloudflare</dd></div>
     </dl>
   </div>
-
-  <div class="cover"><img src="cover.jpg" width="1600" height="1000" alt="Five ClaimEase screens: Home, Document check, Claim tracker, insurer query explained, and payout breakdown"></div>
 
   <section aria-labelledby="h-problem">
     <div class="sh">
@@ -240,10 +258,10 @@ footer{padding-block:64px 40px;text-align:center;color:var(--muted);font-size:14
 
     <p class="group">Get started</p>
     <div class="phones">
+      <figure><img src="s01-splash.jpg" width="540" height="1169" alt="ClaimEase splash screen" loading="lazy"><figcaption><b>Calm by design</b>Navy, teal and mint signal health and trust without alarm.</figcaption></figure>
       <figure><img src="s02-login.jpg" width="540" height="1169" alt="Login with mobile number" loading="lazy"><figcaption><b>Log in with OTP</b>One field, one action, and reassurance that data stays private.</figcaption></figure>
       <figure><img src="s03-home.jpg" width="540" height="1169" alt="Home with policy card and Start a claim" loading="lazy"><figcaption><b>One main action</b>Home leads with “Start a claim”; the policy card shows cover left.</figcaption></figure>
       <figure><img src="s04-checklist.jpg" width="540" height="1169" alt="Checklist of 6 documents for this claim" loading="lazy"><figcaption><b>A checklist for this claim</b>Six documents, based on the policy and the stay, before the insurer asks.</figcaption></figure>
-      <figure><img src="s01-splash.jpg" width="540" height="1169" alt="ClaimEase splash screen" loading="lazy"><figcaption><b>Calm by design</b>Navy, teal and mint signal health and trust without alarm.</figcaption></figure>
     </div>
 
     <p class="group">The AI document check</p>
@@ -292,9 +310,24 @@ footer{padding-block:64px 40px;text-align:center;color:var(--muted);font-size:14
     <div class="callout">Building the Dark mode preview showed light text on mint was unreadable, so I added a <b>brand/on‑accent</b> token. Aligning screens with the system also replaced an old button style on all 113 buttons.</div>
   </section>
 
+  <section aria-labelledby="h-ship">
+    <div class="sh">
+      <p class="n">08 · TAKING IT LIVE</p>
+      <h2 id="h-ship">From one prompt to live in about a minute</h2>
+      <p>I don't write code. I direct an AI coding assistant the way I'd brief a developer, and review every result against the Figma design. The prototype is set up so any change I describe goes live on its own.</p>
+    </div>
+    <div class="grid4 steps">
+      <div class="card"><p class="k">1 · Design</p><h3>Figma is the source</h3><p>Screens, tokens and components are decided in Figma first.</p></div>
+      <div class="card"><p class="k">2 · Prompt</p><h3>Describe the change</h3><p>For example: “Add space above the splash tagline.” The assistant edits the code.</p></div>
+      <div class="card"><p class="k">3 · Review</p><h3>Check it against Figma</h3><p>I compare screenshots on phone and desktop before anything ships.</p></div>
+      <div class="card"><p class="k">4 · Ship</p><h3>Live automatically</h3><p>The change is saved to GitHub, and Cloudflare publishes it in about a minute.</p></div>
+    </div>
+    <div class="callout">The same link always shows the latest version, so a recruiter or a test participant never sees an outdated build. It's a progressive web app too: on a phone, “Add to Home screen” opens it full screen like a real app.</div>
+  </section>
+
   <section aria-labelledby="h-test">
     <div class="sh">
-      <p class="n">08 · TESTING AND NEXT STEPS</p>
+      <p class="n">09 · TESTING AND NEXT STEPS</p>
       <h2 id="h-test">What I'll test, and what I'd build next</h2>
       <p>The next step is a moderated test with 5 people who filed a health claim in the last two years: “Your father was in hospital. File the claim with these bills, then find out where it stands.” Think‑aloud, on a phone, about 15 minutes each, measured against the goals above.</p>
     </div>
