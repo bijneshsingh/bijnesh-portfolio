@@ -1,0 +1,6 @@
+# Old Netlify address: send every visitor to the new domain.
+[[redirects]]
+  from = "/*"
+  to = "https://bijnesh.com/:splat"
+  status = 301
+  force = true
